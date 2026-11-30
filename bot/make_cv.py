@@ -106,17 +106,18 @@ def assemble(plan: dict, facts: dict, cfg: dict) -> dict:
     cv_lang = cfg["cv"]["cv_language"]
     exp_out = []
     chosen = plan.get("experience", {}) or {}
-    for e in facts.get("experience", []):
+    for n, e in enumerate(facts.get("experience", [])):
         fact_by_id = {f["id"]: f for f in e.get("facts", [])}
         ids = [i for i in chosen.get(e["id"], []) if i in fact_by_id]
         if not ids:  # model skipped this job — still show it with its strongest facts
             ids = list(fact_by_id)[:3]
+        ids = ids[: 5 if n == 0 else 3]  # keep the CV to one page
         bullets = [fact_by_id[i].get(cv_lang) or fact_by_id[i]["en"] for i in ids]
         dates = " – ".join(x for x in (e.get("start"), e.get("end")) if _filled(x))
         exp_out.append({**e, "bullets": bullets, "dates": dates})
 
     proj_by_id = {p["id"]: p for p in facts.get("projects", [])}
-    projects = [proj_by_id[i] for i in plan.get("projects", []) if i in proj_by_id][:4]
+    projects = [proj_by_id[i] for i in plan.get("projects", []) if i in proj_by_id][:2]
 
     allowed = {s.lower(): s for s in facts.get("skills", []) + facts.get("tools", [])}
     skills = [allowed[s.lower()] for s in plan.get("skills", []) if s.lower() in allowed]

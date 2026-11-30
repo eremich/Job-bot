@@ -2,120 +2,179 @@
 #  БАНК ФАКТОВ — единственный источник правды для CV и писем.
 #  Модель НЕ может писать пункты опыта сама: она только выбирает
 #  id фактов, а текст пунктов берётся отсюда дословно.
-#  Всё, что помечено TODO, заполни сам. Пустые TODO в CV не попадут.
+#  Заполнено из CV, Djinni-профиля и сайта yeromich.de (12.2026). Проверь и правь.
 # ════════════════════════════════════════════════════════════
 
 person:
   name: Ihor Yeromich
-  headline: Product Designer (UX/UI)
+  headline: Senior Product Designer (UX/UI)
   location: Berlin, Germany
-  email: ""                        # TODO
-  phone: ""                        # TODO (необязательно)
+  email: "igor.eryomich@gmail.com"
+  phone: ""                        # необязательно
   links:
     - { label: Portfolio, url: "https://yeromich.de" }
-    - { label: LinkedIn,  url: "" }                       # TODO
+    - { label: LinkedIn,  url: "https://www.linkedin.com/in/erema/" }
     - { label: GitHub,    url: "https://github.com/Dishain" }
 
 # Для ОЦЕНКИ вакансий — что тебе подходит, а что нет
 target:
-  years_experience: 8
-  roles: [Product Designer, UX Designer, UX/UI Designer, Senior Product Designer]
-  seniority: [Mid, Senior]         # TODO поправь, если Lead тоже интересен
+  years_experience: 10
+  roles: [Senior Product Designer, Lead Product Designer, Product Designer, UX/UI Designer]
+  seniority: [Senior, Lead]
   locations: [Berlin (office/hybrid), Remote within EU/Germany]
-  languages: { English: C1, German: B2, Ukrainian: native, Russian: native }
-  strong_domains: [SaaS, B2B tools, automation / workflow builders, AI interfaces, fintech, healthcare, design systems]
+  languages: { English: C1, German: B2 (C1 course completed), Ukrainian: native, Russian: native }
+  strong_domains: [B2B SaaS, automation / workflow builders, AI interfaces, real estate, fintech, healthcare, design systems]
   deal_breakers:
     - German C1/native required as a hard requirement
     - Pure graphic / print / marketing design
     - Internship, working student, junior
+    - Outstaffing with constant switching between unrelated projects
   nice_to_have:
     - AI products or AI-assisted design workflows
-    - Product with real users and research culture
+    - End-to-end ownership, access to users and product context
+    - Close collaboration with PM and engineering
 
 # Короткие факты, из которых модель может собрать summary (только они!)
 summary_facts:
-  - 8+ years in product and UX/UI design
-  - Designed for SaaS products used by ~10,000 users
+  - 10+ years in product and UX/UI design
+  - Sole product designer of a B2B real-estate automation platform with 4,000+ client companies
   - Builds design systems and AI-assisted design workflows (Figma MCP + Claude Code)
+  - Delivered 30+ international projects for clients in 10+ countries
   - Based in Berlin; English C1, German B2
 
 experience:
   - id: apination
     company: API Nation
     location: USA (remote)
-    role: Product Designer         # TODO проверь должность
-    start: ""                      # TODO например "2021"
-    end: ""                        # TODO например "2024" или "Present"
+    role: Senior Product Designer
+    start: "08.2020"
+    end: "02.2026"
     facts:
+      - id: apn-platform
+        tags: [saas, b2b, real-estate, ownership]
+        en: Sole product designer of a real-estate automation platform with 4,000+ client companies and 45M automated tasks a month
+        de: Einziger Product Designer einer Automatisierungsplattform für die Immobilienbranche mit über 4.000 Kunden und 45 Mio. Aufgaben pro Monat
       - id: apn-workflow
-        tags: [saas, automation, complex-ui, b2b]
-        en: Designed the Workflow Builder that replaced manual automation setup, reducing support requests and speeding up setup for customers
-        de: Workflow Builder gestaltet, der die manuelle Einrichtung von Automationen ersetzte – weniger Support-Anfragen, schnellere Einrichtung
+        tags: [saas, automation, complex-ui, b2b, workflow]
+        en: Designed a no-code Workflow Builder that replaced manual automation setup, reducing support requests and speeding up setup for customers
+        de: No-Code-Workflow-Builder gestaltet, der die manuelle Einrichtung von Automationen ersetzte – weniger Support-Anfragen, schnellere Einrichtung
       - id: apn-ai
-        tags: [ai, agents, b2b]
-        en: Designed interfaces for AI agents, which received positive client feedback
-        de: Interfaces für KI-Agenten gestaltet, mit positivem Kundenfeedback
+        tags: [ai, agents, conversational, b2b]
+        en: Designed the conversational UI for an autonomous AI lead agent, which received positive client feedback
+        de: Conversational UI für einen autonomen KI-Lead-Agenten gestaltet, mit positivem Kundenfeedback
+      - id: apn-ds
+        tags: [design-system, components, efficiency]
+        en: Built the design system from scratch (150+ components) as the single source of truth for design, development and marketing; typical screens and features took about 20% less time to build
+        de: Designsystem von Grund auf aufgebaut (über 150 Komponenten) als Single Source of Truth für Design, Entwicklung und Marketing; typische Screens und Features entstanden rund 20 % schneller
       - id: apn-onboarding
-        tags: [onboarding, growth, conversion]
+        tags: [onboarding, growth, conversion, activation]
         en: Redesigned onboarding that had ~35% drop-off, significantly increasing completions
         de: Onboarding mit ~35 % Abbruchrate neu gestaltet – deutlich mehr Abschlüsse
-      - id: apn-ds
-        tags: [design-system, components]
-        en: Built a 150+ component design system used as the single source of truth across the product
-        de: Designsystem mit über 150 Komponenten aufgebaut, das als Single Source of Truth diente
+      - id: apn-redesign
+        tags: [redesign, ux, platform]
+        en: Led the full redesign of the platform, end to end from research to release
+        de: Redesign der gesamten Plattform verantwortet – von der Research bis zum Release
       - id: apn-research
-        tags: [research]
+        tags: [research, interviews]
         en: Ran user research with ~30 users to guide product decisions
         de: Nutzerforschung mit ~30 Nutzer:innen durchgeführt, um Produktentscheidungen zu stützen
       - id: apn-team
-        tags: [collaboration]
+        tags: [collaboration, cross-functional]
         en: Worked in a cross-functional team of ~15 (developers, designers, marketing, founders) on a product with ~10,000 users
         de: In einem cross-funktionalen Team von ~15 Personen an einem Produkt mit ~10.000 Nutzer:innen gearbeitet
 
   - id: adevelopment
     company: A-Development
     location: London, UK
-    role: UX/UI Designer           # TODO
-    start: ""                      # TODO
-    end: ""                        # TODO
-    facts: []                      # TODO добавь 3–5 реальных достижений
+    role: Lead UX/UI Designer
+    start: "09.2015"
+    end: "07.2020"
+    facts:
+      - id: ad-lead
+        tags: [leadership, team, agency]
+        en: Led the design team (Lead UX/UI Designer from 2016) and delivered 30+ international projects for clients in 10+ countries
+        de: Designteam geleitet (Lead UX/UI Designer ab 2016) und über 30 internationale Projekte für Kunden in mehr als 10 Ländern umgesetzt
+      - id: ad-domains
+        tags: [fintech, healthcare, real-estate, b2b]
+        en: Designed products for clients in fintech, healthcare and real estate, from research to release
+        de: Produkte für Kunden aus Fintech, Gesundheitswesen und Immobilien gestaltet – von der Research bis zum Release
+      - id: ad-prototypes
+        tags: [prototyping, mobile, web, ios, android]
+        en: Created interactive prototypes, wireframes and information architecture for web and mobile (iOS and Android)
+        de: Interaktive Prototypen, Wireframes und Informationsarchitektur für Web und Mobile (iOS und Android) erstellt
+      - id: ad-frontend
+        tags: [frontend, html, css, javascript, handoff]
+        en: Started as UX/UI designer and front-end developer, building UI components in HTML, CSS and JavaScript
+        de: Gestartet als UX/UI Designer und Front-End-Entwickler – UI-Komponenten mit HTML, CSS und JavaScript umgesetzt
+
+  - id: hillel
+    company: Hillel IT School
+    location: Ukraine
+    role: UX/UI Design Instructor
+    start: "2022"
+    end: "2023"
+    facts:
+      - id: hillel-course
+        tags: [teaching, mentoring]
+        en: Built and taught a UX/UI design course for career switchers
+        de: UX/UI-Design-Kurs für Quereinsteiger:innen aufgebaut und unterrichtet
 
 projects:
+  - id: shain
+    name: Shain Designer Kit
+    tags: [ai, open-source, tooling, claude]
+    en: Open-source Claude Code kit (MIT) that turns Claude Code into a design team — agents for research, UI building, design review, accessibility audit and QA
+  - id: hadron
+    name: Hadron Solar
+    tags: [ios, energy, mobile, accessibility, wcag]
+    en: Full WCAG audit and iOS 26 redesign of a solar energy app — 64 screens across 5 sections
   - id: pms
-    name: PMS / 3fivetwo Healthcare
-    tags: [healthcare, b2b, complex-ui]
-    en: Patient Management System for 3fivetwo Healthcare (via Anuitex)
+    name: Patient Management System
+    tags: [healthcare, b2b, complex-ui, web-app]
+    en: Staff system for a London diagnostic clinic — UX audit and redesign around clear priorities and role-aware views, on a documented design system
+  - id: parlo
+    name: Parlo
+    tags: [healthcare, marketplace, mobile, web]
+    en: Doctor-booking marketplace (lead designer, 2019), reimagined in 2026 for Germany as a working three-role prototype built with AI
+  - id: patronim
+    name: Patronim
+    tags: [operations, mobile, b2b]
+    en: Ops app for a Tel Aviv rental-cleaning company that replaced spreadsheets for six roles; the only UI/UX designer in a team of 8
+  - id: eticket
+    name: Eticket
+    tags: [transit, mobile, public-sector]
+    en: Kharkiv's transit card app, designed in a team of 3 with 2 developers
+  - id: pokecollect
+    name: PokeCollect
+    tags: [android, mobile, consumer, ai, builder]
+    en: Pokémon card scanner and collection app — designed and built the Android app solo with Claude Code
   - id: konto
     name: Konto
     tags: [fintech, mobile]
     en: Fintech app concept and case study
-  - id: hadron
-    name: Hadron Solar
-    tags: [ios, energy, mobile]
-    en: iOS 26 redesign of a solar energy app
-  - id: eticket
-    name: Eticket
-    tags: [ticketing, mobile]
-    en: Ticketing product case study
-  - id: shain
-    name: Shain Designer Kit
-    tags: [ai, open-source, tooling]
-    en: Open-source Claude Code kit that turns Claude Code into a design team (agents for research, UI building, review, accessibility)
-  - id: pokecollect
-    name: PokeCollect
-    tags: [android, mobile, consumer]
-    en: Android app for collectors
 
-skills: [Product design, UX research, Interaction design, Design systems, Prototyping, Usability testing, Information architecture, AI-assisted design workflows]
-tools: [Figma, FigJam, Miro, Claude Code, Figma MCP, Notion]
+skills: [Product design, UX research, Interaction design, Design systems, Prototyping, Usability testing, Information architecture, Accessibility (WCAG), Design QA, AI-assisted design workflows]
+tools: [Figma, FigJam, Miro, Claude Code, Figma MCP, Notion, HTML/CSS/JS]
 
 education:
-  - degree: Master of Law
-    school: ""                     # TODO название университета
-    note: Recognized by ZAB (equivalent to German Hochschulabschluss)
+  - degree: Master of Law (Media Law)
+    school: Yaroslav Mudryi National Law University
+    note: 2009–2014 · ZAB-recognized (equiv. German university degree)
+  - degree: Design-Development Workflow & Design Systems
+    school: cimdata, Berlin
+    note: 2026
+  - degree: Design Thinking & Service Design with AI
+    school: cimdata, Berlin
+    note: 2025
+  - degree: Google UX Design Certificate
+    school: Coursera
+    note: 2023
+  - degree: Product Design
+    school: Projector Institute, Kyiv
+    note: 2021
 
 languages:
   - { name: English, level: C1 }
-  - { name: German, level: B2 }
+  - { name: German, level: "B2, C1 course" }
   - { name: Ukrainian, level: Native }
   - { name: Russian, level: Native }

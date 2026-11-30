@@ -68,7 +68,7 @@
   <h2>{{ L.edu }}</h2>
   <div class="body">
     {% for ed in education %}
-    <div><b>{{ ed.degree }}</b>{% if ed.school %} · {{ ed.school }}{% endif %}{% if ed.note %}<div class="muted">{{ ed.note }}</div>{% endif %}</div>
+    <div class="edu"><b>{{ ed.degree }}</b>{% if ed.school %} · {{ ed.school }}{% endif %}{% if ed.note %} <span class="muted">· {{ ed.note }}</span>{% endif %}</div>
     {% endfor %}
   </div>
 </section>
