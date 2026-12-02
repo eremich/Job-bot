@@ -12,7 +12,7 @@ Q = "product designer OR ux designer OR ui designer OR interaction designer OR s
 
 def _jobs(data: dict) -> list[Job]:
     out = []
-    for it in data.get("results") or []:
+    for it in data.get("results") or data.get("jobs") or data.get("data") or data.get("hits") or []:
         cities = it.get("cities") or []
         loc = it.get("location") or ", ".join(cities) or ", ".join(it.get("countries") or [])
         regions = it.get("regions") or []
@@ -51,6 +51,10 @@ def freehire(cfg: dict) -> list[Job]:
             continue
         data = r.json()
         got = _jobs(data)
+        if not got:
+            import json as _json
+            print("::notice title=freehire-shape::" + label + " keys=" + str(list(data)[:10]) + " "
+                  + _json.dumps(data)[:1200])
         diag.append(f"{label}:{len(got)}/{(data.get('meta') or {}).get('total')}")
         for j in got:
             found[j.id] = j
