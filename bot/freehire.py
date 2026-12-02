@@ -7,7 +7,6 @@ from __future__ import annotations
 from .common import Job, http, make_id, strip_html
 
 BASE = "https://freehire.me/api/v1/agent/jobs/search"
-Q = "product designer OR ux designer OR ui designer OR interaction designer OR service designer"
 
 
 def _jobs(data: dict) -> list[Job]:
@@ -41,21 +40,25 @@ def freehire(cfg: dict) -> list[Job]:
     found: dict[str, Job] = {}
     diag = []
     for label, extra in (
-        ("germany", {"country": "DE"}),
-        ("eu-remote", {"region": "eu", "work_mode": "remote"}),
+        ("germany", {"countries": "de"}),
+        ("eu-remote", {"regions": "eu", "work_mode": "remote"}),
     ):
-        params = {"q": Q, "posted_within_days": 3, "limit": 50, "page": 1, **extra}
+        # category=design + our own title prefilter later; open_within_days = new to freehire
+        params = {"category": "design", "open_within_days": 3, "limit": 100,
+                  "description_format": "text", "sort": "created_at", **extra}
         r = s.get(BASE, params=params, timeout=40)
         if not r.ok:
             diag.append(f"{label}:HTTP{r.status_code} {r.text[:150]}")
             continue
         data = r.json()
         got = _jobs(data)
+        if label == "germany" and (data.get("data") or []):
+            print("::notice title=freehire-item::" + str(sorted((data["data"][0] or {}).keys()))[:600])
         if not got:
             import json as _json
             print("::notice title=freehire-shape::" + label + " keys=" + str(list(data)[:10]) + " "
                   + _json.dumps(data)[:1200])
-        diag.append(f"{label}:{len(got)}/{(data.get('meta') or {}).get('total')}")
+        diag.append(f"{label}:{len(got)}/{(data.get('meta') or {}).get('total')} ign={(data.get('meta') or {}).get('ignored_params')}")
         for j in got:
             found[j.id] = j
     print("::notice title=freehire::" + " | ".join(diag)[:900])
