@@ -30,7 +30,8 @@ def _jobs(data: dict) -> list[Job]:
         loc = _str(it.get("location")) or _str(it.get("cities")) or _str(it.get("countries")).upper()
         modes = _str(it.get("work_mode")).lower()
         regions = _str(it.get("regions"))
-        if "remote" in modes and "remote" not in loc.lower():
+        # Only fully-remote roles get the "remote" tag; hybrid/onsite keep their city.
+        if modes.strip() == "remote" and "remote" not in loc.lower():
             loc = f"{loc} (remote{': ' + regions if regions else ''})".strip()
         enr = it.get("enrichment") or {}
         bits = [_str(it.get("experience_level")), _str(it.get("skills"))[:300],

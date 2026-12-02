@@ -21,6 +21,7 @@ def prefilter(jobs: list[Job], cfg: dict) -> list[Job]:
     excl = [re.compile(p, re.I) for p in s["title_exclude"]]
     loc_ok = [w.lower() for w in s["location_ok"]]
 
+    bad_companies = {c.lower() for c in s.get("exclude_companies", [])}
     out, seen_keys = [], set()
     for j in jobs:
         if not j.title or not j.url:
@@ -28,6 +29,8 @@ def prefilter(jobs: list[Job], cfg: dict) -> list[Job]:
         if not any(p.search(j.title) for p in must):
             continue
         if any(p.search(j.title) for p in excl):
+            continue
+        if j.company.strip().lower() in bad_companies:
             continue
         loc = j.location.lower()
         if loc and not any(w in loc for w in loc_ok):

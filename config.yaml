@@ -36,6 +36,8 @@ search:
     - 'technische[rn]? produktdesign'
     - 'drafter'
     - 'trainee'
+  # Компании-перепостеры (дублируют чужие вакансии, часто только для резидентов страны)
+  exclude_companies: [Jobgether]
   # Локация должна содержать что-то из списка (пустая локация пропускается дальше)
   location_ok: [berlin, germany, deutschland, remote, europe, emea, eu, cet, anywhere, worldwide, homeoffice, home office, hybrid]
 
