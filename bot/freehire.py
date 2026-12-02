@@ -4,9 +4,11 @@ Kept to 2 small requests per run to respect a free, independent project.
 """
 from __future__ import annotations
 
+import json
+
 from .common import Job, http, make_id, strip_html
 
-BASE = "https://freehire.me/api/v1/agent/jobs/search"
+BASE = "https://freehire.me/api/v1/jobs/search"  # light endpoint: more rows per page, no full text
 
 
 def _jobs(data: dict) -> list[Job]:
@@ -52,8 +54,7 @@ def freehire(cfg: dict) -> list[Job]:
             continue
         data = r.json()
         got = _jobs(data)
-        if label == "germany" and (data.get("data") or []):
-            print("::notice title=freehire-item::" + str(sorted((data["data"][0] or {}).keys()))[:600])
+        print(f"::notice title=freehire-meta::{label} returned={len(data.get('data') or [])} meta={json.dumps(data.get('meta'))[:400]}")
         if not got:
             import json as _json
             print("::notice title=freehire-shape::" + label + " keys=" + str(list(data)[:10]) + " "
