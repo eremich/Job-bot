@@ -61,6 +61,7 @@ cv:
 
 # ─── Источники (можно выключать) ─────────────────────────────
 sources:
+  freehire: true                  # freehire.me — вакансии с карьерных страниц компаний (Greenhouse, Lever, Ashby…)
   xing: true                      # прямой поиск по сайту XING (без официального API)
   email_alerts: true             # алерты LinkedIn/Xing/StepStone/Indeed из Gmail
   arbeitsagentur: true

@@ -14,6 +14,7 @@ import feedparser
 from .common import Job, http, make_id, strip_html
 from .email_alerts import NotConfigured, email_alerts
 from .xing import xing
+from .freehire import freehire
 
 TIMEOUT = 25
 DESC_LIMIT = 4000
@@ -272,6 +273,7 @@ def _rss(url, source, default_location="", split_company=None, company_first=Fal
 
 
 ALL = {
+    "freehire": freehire,
     "xing": xing,
     "email_alerts": email_alerts,
     "arbeitsagentur": arbeitsagentur,
