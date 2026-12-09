@@ -21,7 +21,9 @@ DESC_LIMIT = 4000
 
 
 def _desc(text: str | None) -> str:
-    return strip_html(text)[:DESC_LIMIT]
+    # Keep the start (the role) and the end (location rules, salary bands) — both matter for fit.
+    t = strip_html(text)
+    return t if len(t) <= DESC_LIMIT else t[:2800] + " … " + t[-1200:]
 
 
 # ── Bundesagentur für Arbeit (official, free) ─────────────────

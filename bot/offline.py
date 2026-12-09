@@ -15,6 +15,10 @@ PENALTIES = [
     (r"\b(us|usa|u\.s\.) only|united states only|americas only|north america only|must be (based|located) in the us",
      -50, "только США/Америка"),
     (r"\bjunior\b|\bintern\b|werkstudent|praktik", -40, "уровень junior/стажёр"),
+    # "Anywhere" on the board, but the ad itself is US/Canada-only (salary bands only for US/CA staff, etc.)
+    (r"remote within (canada|the united states|the us\b)|(us|u\.s\.) employees[^.]{0,60}(canad|cad)"
+     r"|must (reside|be located|live) in the (us|u\.s\.|united states)|authori[sz]ed to work in the (us|united states)"
+     r"|us[- ]based (candidates|applicants) only", -50, "по тексту только США/Канада"),
 ]
 BONUSES = [
     (r"product design", 12, "роль Product Designer"),
