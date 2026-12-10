@@ -94,7 +94,7 @@ def main(argv=None):
         pool = {j.id: j for j in store.jobs.values()
                 if j.track == "planb" and not j.sent and (j.score or 0) >= pb["min_score"]
                 and datetime.fromisoformat(j.found_at) >= cut}
-        good_b = planb.pick(list(pool.values()), pb["max_per_run"])
+        good_b = planb.pick(planb.prefilter(list(pool.values()), cfg), pb["max_per_run"])  # re-check with current rules
         print(f"plan B: raw={len(raw_b)} prefiltered={len(cand_b)} new={len(fresh_b)} good={len(good_b)}")
         print("::notice title=planb::" + f"new={len(fresh_b)} good={len(good_b)} | "
               + " | ".join(f"{k}: {v[:50]}" for k, v in status_b.items()))

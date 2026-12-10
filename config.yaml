@@ -94,8 +94,9 @@ plan_b:
     - Fahrer Führerschein B
     - Auslieferungsfahrer
     - Kurierfahrer
-    - Sachbearbeiter
     - Sachbearbeiter Jobcenter
+    - Leistungsgewährung
+    - Bürgeramt
     - Arbeitsvermittler
     - Fallmanager
     - Integrationsfachkraft
@@ -104,33 +105,26 @@ plan_b:
     - Verwaltung Quereinsteiger
     - Jurist
   # Поиск на XING (только Берлин)
-  xing_queries: [Lagerhelfer, Sachbearbeiter, Fahrer, Jurist, Verwaltung]
+  xing_queries: [Lagerhelfer, Arbeitsvermittler, Fahrer, Jobcenter, Bürgeramt]
+  # Только то, что ты выбрал. Общее «Sachbearbeiter» без контекста не ловим — там вода, IT, бухгалтерия и т.п.
   title_must_match:
-    - 'lager'
-    - 'kommission'
-    - 'logistik'
+    - '\blager'                     # Lagerhelfer, Lagermitarbeiter (но не «Anlagenmechaniker»)
+    - 'kommissionier'
     - 'umzug'
     - 'möbel'
-    - 'fahrer'
-    - 'kurier'
-    - 'auslieferung'
+    - '\bfahrer|kraftfahrer|auslieferungsfahrer|kurier'
     - 'zusteller'
-    - 'sachbearbeit'
-    - 'arbeitsvermitt'
+    - 'jobcenter'
+    - 'arbeitsvermittl'
     - 'fallmanag'
     - 'integrationsfach'
-    - 'jobcenter'
-    - 'leistungsgewähr'
-    - 'widerspruch'
-    - 'verwaltung'
-    - 'büro'
-    - 'office'
-    - 'assistenz'
-    - 'jurist'
-    - 'rechts'
-    - 'legal'
-    - 'paralegal'
-    - 'compliance'
+    - 'leistungsgewähr|leistungssachbearb'
+    - 'bürgeramt|bürgerdienst|bürgerservice|bürgerinformation'
+    - 'widerspruch|rechtsbehelf'
+    - 'sachbearbeit\w*\s+(recht|verwaltung|allgemein)'
+    - 'bürokraft|bürohilfe|büroassistenz|bürosachbearb|empfang|poststelle'
+    - 'verwaltungsmitarbeit|mitarbeit\w* (in der )?verwaltung'
+    - 'paralegal|legal assistant|juristische\w* (referent|mitarbeit|sachbearb)'
   title_exclude:
     - 'ausbildung'
     - 'azubi'
@@ -146,11 +140,15 @@ plan_b:
     - 'berufskraftfahrer'
     - 'klasse c'
     - 'ce-'
-    - 'bus'
+    - '\bbus'
     - 'rechtsanwalt'
     - 'syndikus'
     - 'volljurist'
+    - '2\.\s*jur|zweite\w* jur|staatsexamen|richteramt'
     - 'steuerfach'
-    - 'buchhalter'
+    - 'buchhalt|finanzbuch'
     - 'pflege'
+    - 'mechanik|elektr|ingenieur|techniker|\bit-|informatik'
+    - 'wasser|agrar|umwelt|bau\b|bauwesen|gebäude|anlagen'
+    - 'gabelstapler(fahrer)?\b.*schein zwingend'
   location_ok: [berlin, potsdam, schönefeld, teltow, hoppegarten, dahlwitz, falkensee, bernau]

@@ -19,10 +19,10 @@ BONUSES = [
     (r"berlin", 10, "Берлин"),
     (NEAR, 8, "рядом с Лихтенбергом"),
     (r"quereinst|ohne (berufs)?erfahrung|keine (berufs)?erfahrung|einarbeitung", 10, "берут без опыта"),
-    (r"jobcenter|bundesagentur|bezirksamt|senatsverwaltung|öffentlichen dienst|tvöd|tv-l|tv-ba|beamt", 12, "госслужба/тариф"),
+    (r"jobcenter|bundesagentur|bezirksamt|senatsverwaltung|öffentlichen dienst|tvöd|tv-l|tv-ba|beamt", 6, "госслужба/тариф"),
     (r"unbefristet", 6, "бессрочный"),
     (r"vollzeit", 4, "полная занятость"),
-    (r"studium|hochschul|jura|rechtswissenschaft|juristisch", 8, "ценят диплом/право"),
+    (r"jura\b|rechtswissenschaft|juristisch|studium der rechts", 8, "ценят диплом юриста"),
     (r"russisch|ukrainisch", 8, "нужен рус/укр"),
     (r"englisch", 2, "английский"),
     (r"führerschein klasse b|führerschein b\b|fahrerlaubnis klasse b", 4, "права B"),
@@ -76,7 +76,6 @@ def fetch(cfg: dict) -> tuple[list[Job], dict[str, str]]:
     for name, fn in (
         ("arbeitsagentur", lambda: arbeitsagentur(cfg, queries=pb["queries"], radius=pb["radius_km"])),
         ("xing", lambda: xing(cfg, queries=pb["xing_queries"], germany_wide=False)),
-        ("service.bund.de", lambda: bund_rss(cfg)),
     ):
         try:
             got = fn()
