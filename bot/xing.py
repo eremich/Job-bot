@@ -58,15 +58,15 @@ def parse_page(html: str) -> list[Job]:
     return list(jobs.values())
 
 
-def xing(cfg: dict) -> list[Job]:
+def xing(cfg: dict, queries: list[str] | None = None, germany_wide: bool = True) -> list[Job]:
     s = http()
     s.headers.update({"User-Agent": UA, "Accept": "text/html,*/*;q=0.8", "Accept-Language": "de-DE,de;q=0.9,en;q=0.8"})
     city = cfg["search"]["city"].lower()
     found: dict[str, Job] = {}
     diag = []
-    for q in cfg["search"]["queries"]:
+    for q in (queries or cfg["search"]["queries"]):
         slug = re.sub(r"[^a-z0-9]+", "-", q.lower()).strip("-")
-        for path in (f"{city}-{slug}", f"t-{slug}"):  # Berlin + all of Germany (remote/hybrid show up there)
+        for path in ((f"{city}-{slug}", f"t-{slug}") if germany_wide else (f"{city}-{slug}",)):  # Berlin + all of Germany (remote/hybrid show up there)
             r = s.get(f"https://www.xing.com/jobs/{path}", timeout=25)
             if not r.ok:
                 diag.append(f"{path}:{r.status_code}")
@@ -75,7 +75,7 @@ def xing(cfg: dict) -> list[Job]:
             diag.append(f"{path}:{len(got)}")
             for j in got:
                 found[j.id] = j
-    print("::notice title=xing::" + " ".join(diag)[:900])
+    print(f"::notice title=xing{'' if germany_wide else '-planb'}::" + " ".join(diag)[:900])
     if not found and diag:
         raise RuntimeError("XING page format changed — no jobs parsed (" + " ".join(diag[:4]) + ")")
     return list(found.values())

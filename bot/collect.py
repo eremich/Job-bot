@@ -16,6 +16,7 @@ import os
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+from . import planb
 from . import telegram as tg
 from .common import Job, load_config, load_facts
 from .filters import prefilter
@@ -74,6 +75,25 @@ def main(argv=None):
     ]
     good = sorted(good + backlog, key=lambda j: j.score or 0, reverse=True)[: sc["max_per_run"]]
 
+    # ── План Б: обычная работа в Берлине ──
+    good_b: list[Job] = []
+    pb = cfg.get("plan_b") or {}
+    if pb.get("enabled") and not args.fixture:
+        raw_b, status_b = planb.fetch(cfg)
+        # design boards (Arbeitnow, XING…) also carry plan-B jobs — reuse what we already downloaded
+        cand_b = planb.prefilter(raw_b + [j for j in raw if j.source != "freehire"], cfg)
+        fresh_b = [j for j in cand_b if store.is_new(j)]
+        for j in fresh_b:
+            j.track = "planb"
+            planb.score(j)
+            store.add(j)
+        good_b = sorted((j for j in fresh_b if (j.score or 0) >= pb["min_score"]),
+                        key=lambda j: j.score, reverse=True)[: pb["max_per_run"]]
+        print(f"plan B: raw={len(raw_b)} prefiltered={len(cand_b)} new={len(fresh_b)} good={len(good_b)}")
+        print("::notice title=planb::" + f"new={len(fresh_b)} good={len(good_b)} | "
+              + " | ".join(f"{k}: {v[:50]}" for k, v in status_b.items()))
+        status.update({f"план Б · {k}": v for k, v in status_b.items()})
+
     # ── Telegram ──
     berlin = datetime.now(ZoneInfo("Europe/Berlin"))
     # Hourly scheduled runs are quiet: only new matching jobs, broken sources once a day (07:xx run).
@@ -88,6 +108,7 @@ def main(argv=None):
     header = (
         f"🔎 <b>Подборка {when}</b>\n"
         f"Новых: {len(fresh)} · подходят: {len(good)} · источники: {ok}/{len(status)}"
+        + (f"\n🟧 План Б: подходят {len(good_b)}" if pb.get("enabled") else "")
     )
     broken = [f"• {k}: {tg.esc(v)}" for k, v in status.items() if not v.startswith("ok")]
     if broken:
@@ -95,16 +116,16 @@ def main(argv=None):
 
     if args.dry_run:
         print("\n" + header + "\n")
-        for j in good:
+        for j in good + good_b:
             print(tg.job_card(j), "\n   ", j.url, "\n")
     else:
         if not scheduled:
-            if not good:
+            if not good and not good_b:
                 header += "\n\nПодходящих новых вакансий нет — проверю в следующий раз."
             tg.send_text(header)  # manual run: always report
         elif broken and berlin.hour == 7:
             tg.send_text("🛠 Утренняя проверка источников\n" + "\n".join(broken))
-        for j in good:
+        for j in good + good_b:
             tg.send_job(j)
             j.sent = True
 

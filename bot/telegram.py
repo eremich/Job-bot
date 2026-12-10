@@ -95,7 +95,8 @@ def score_badge(score: int | None) -> str:
 
 def job_card(job: Job) -> str:
     lines = [
-        f"{score_badge(job.score)} <b>{esc(job.title)}</b>",
+        ("🟧 <b>План Б</b>\n" if job.track == "planb" else "")
+        + f"{score_badge(job.score)} <b>{esc(job.title)}</b>",
         f"🏢 {esc(job.company) or '—'}",
         f"📍 {esc(job.location) or '—'} · <i>{esc(job.source)}</i>",
     ]

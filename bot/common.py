@@ -74,6 +74,7 @@ class Job:
     score: int | None = None
     why: str = ""
     lang: str = ""
+    track: str = "design"  # design | planb
     found_at: str = field(default_factory=now_iso)
     sent: bool = False
 

@@ -78,3 +78,79 @@ sources:
 
 storage:
   keep_days: 21                    # сколько дней помнить вакансии
+
+# ─── План Б: обычная работа в Берлине (склад, Jobcenter, офис/право, водитель) ───
+plan_b:
+  enabled: true
+  radius_km: 25
+  min_score: 60
+  max_per_run: 15
+  # Поиск на Arbeitsagentur (основной источник для таких вакансий)
+  queries:
+    - Lagerhelfer
+    - Lagermitarbeiter
+    - Kommissionierer
+    - Umzugshelfer
+    - Fahrer Führerschein B
+    - Auslieferungsfahrer
+    - Kurierfahrer
+    - Sachbearbeiter
+    - Sachbearbeiter Jobcenter
+    - Arbeitsvermittler
+    - Fallmanager
+    - Integrationsfachkraft
+    - Sachbearbeiter Recht
+    - Bürokaufmann Quereinsteiger
+    - Verwaltung Quereinsteiger
+    - Jurist
+  # Поиск на XING (только Берлин)
+  xing_queries: [Lagerhelfer, Sachbearbeiter, Fahrer, Jurist, Verwaltung]
+  title_must_match:
+    - 'lager'
+    - 'kommission'
+    - 'logistik'
+    - 'umzug'
+    - 'möbel'
+    - 'fahrer'
+    - 'kurier'
+    - 'auslieferung'
+    - 'zusteller'
+    - 'sachbearbeit'
+    - 'arbeitsvermitt'
+    - 'fallmanag'
+    - 'integrationsfach'
+    - 'jobcenter'
+    - 'leistungsgewähr'
+    - 'widerspruch'
+    - 'verwaltung'
+    - 'büro'
+    - 'office'
+    - 'assistenz'
+    - 'jurist'
+    - 'rechts'
+    - 'legal'
+    - 'paralegal'
+    - 'compliance'
+  title_exclude:
+    - 'ausbildung'
+    - 'azubi'
+    - 'auszubildend'
+    - 'praktik'
+    - 'werkstudent'
+    - 'duales studium'
+    - 'minijob'
+    - 'leiter'
+    - 'leitung'
+    - 'head of'
+    - 'lkw'
+    - 'berufskraftfahrer'
+    - 'klasse c'
+    - 'ce-'
+    - 'bus'
+    - 'rechtsanwalt'
+    - 'syndikus'
+    - 'volljurist'
+    - 'steuerfach'
+    - 'buchhalter'
+    - 'pflege'
+  location_ok: [berlin, potsdam, schönefeld, teltow, hoppegarten, dahlwitz, falkensee, bernau]

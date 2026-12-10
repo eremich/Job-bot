@@ -35,7 +35,7 @@ def _first(d: dict, *keys):
     return None
 
 
-def arbeitsagentur(cfg: dict) -> list[Job]:
+def arbeitsagentur(cfg: dict, queries: list[str] | None = None, radius: int | None = None) -> list[Job]:
     s = http()
     s.headers["X-API-Key"] = "jobboerse-jobsuche"  # public client id from the official docs
     root = "https://rest.arbeitsagentur.de/jobboerse/jobsuche-service"
@@ -43,11 +43,13 @@ def arbeitsagentur(cfg: dict) -> list[Job]:
     paths = ["/pc/v6/jobs", "/pc/v4/jobs", "/pc/v4/app/jobs"]
     jobs: dict[str, Job] = {}
     last_err = None
-    for q in cfg["search"]["queries"] + cfg["search"].get("queries_de", []):
+    if queries is None:
+        queries = cfg["search"]["queries"] + cfg["search"].get("queries_de", [])
+    for q in queries:
         params = {
             "was": q,
             "wo": cfg["search"]["city"],
-            "umkreis": cfg["search"]["radius_km"],
+            "umkreis": radius or cfg["search"]["radius_km"],
             "angebotsart": 1,          # Arbeit (not Ausbildung)
             "veroeffentlichtseit": 7,  # last 7 days (we dedupe anyway)
             "size": 50,
