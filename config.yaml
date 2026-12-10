@@ -83,8 +83,8 @@ storage:
 plan_b:
   enabled: true
   radius_km: 25
-  min_score: 60
-  max_per_run: 15
+  min_score: 75
+  max_per_run: 10
   # Поиск на Arbeitsagentur (основной источник для таких вакансий)
   queries:
     - Lagerhelfer
