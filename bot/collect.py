@@ -87,8 +87,14 @@ def main(argv=None):
             j.track = "planb"
             planb.score(j)
             store.add(j)
-        good_b = sorted((j for j in fresh_b if (j.score or 0) >= pb["min_score"]),
-                        key=lambda j: j.score, reverse=True)[: pb["max_per_run"]]
+        # new good ones + good ones from the last 3 days that were never sent
+        from datetime import timedelta as _td, timezone as _tz
+
+        cut = datetime.now(_tz.utc) - _td(days=3)
+        pool = {j.id: j for j in store.jobs.values()
+                if j.track == "planb" and not j.sent and (j.score or 0) >= pb["min_score"]
+                and datetime.fromisoformat(j.found_at) >= cut}
+        good_b = planb.pick(list(pool.values()), pb["max_per_run"])
         print(f"plan B: raw={len(raw_b)} prefiltered={len(cand_b)} new={len(fresh_b)} good={len(good_b)}")
         print("::notice title=planb::" + f"new={len(fresh_b)} good={len(good_b)} | "
               + " | ".join(f"{k}: {v[:50]}" for k, v in status_b.items()))

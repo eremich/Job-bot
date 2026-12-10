@@ -39,6 +39,13 @@ PENALTIES = [
 ]
 
 
+def _employer(text: str) -> str:
+    m = re.search(r"(Arbeitgeber|Behörde|Dienststelle)[:\s]+([^·|\n]{3,70})", text)
+    name = m.group(2).strip() if m else ""
+    # drop sentence fragments the feed sometimes puts there
+    return name if name[:1].isupper() and not re.search(r"[!?]|finden sie|weiterbildung", name, re.I) else ""
+
+
 def bund_rss(cfg: dict) -> list[Job]:
     """Federal public-service vacancies (incl. Bundesagentur / some Jobcenter roles)."""
     r = http().get(BUND_RSS, timeout=30)
@@ -52,8 +59,7 @@ def bund_rss(cfg: dict) -> list[Job]:
                 id=make_id("bund", e.get("id") or e.get("link", "")),
                 source="service.bund.de",
                 title=strip_html(e.get("title", "")),
-                company=(re.search(r"(Arbeitgeber|Behörde|Dienststelle)[:\s]+([^·|\n]{3,80})", text) or [None, None, ""])[2].strip()
-                if re.search(r"(Arbeitgeber|Behörde|Dienststelle)[:\s]+", text) else "",
+                company=_employer(text),
                 url=e.get("link", ""),
                 location="Berlin" if re.search(r"\bberlin\b", text + e.get("title", ""), re.I) else "",
                 description=text[:2500],
@@ -119,3 +125,20 @@ def score(job: Job) -> None:
     job.why = (("+ " + ", ".join(plus[:4])) if plus else "") + (("; − " + ", ".join(minus)) if minus else "")
     job.why = job.why.strip("; ") or "по ключевым словам"
     job.lang = "de"
+
+
+MANUAL = re.compile(r"lager|kommission|logistik|umzug|möbel|fahrer|kurier|auslieferung|zusteller", re.I)
+
+
+def pick(cands: list[Job], limit: int) -> list[Job]:
+    """Best jobs, but alternating 'office / public service / legal' with 'warehouse / driver'
+    so one group never crowds out the other."""
+    office = sorted((j for j in cands if not MANUAL.search(j.title)), key=lambda j: -(j.score or 0))
+    manual = sorted((j for j in cands if MANUAL.search(j.title)), key=lambda j: -(j.score or 0))
+    out = []
+    while (office or manual) and len(out) < limit:
+        if office:
+            out.append(office.pop(0))
+        if manual and len(out) < limit:
+            out.append(manual.pop(0))
+    return out
