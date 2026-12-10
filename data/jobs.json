@@ -1,5 +1,85 @@
 [
  {
+  "id": "af7e5eaa7a85",
+  "source": "XING",
+  "title": "Arbeitsvermittler/-innen innerhalb eines Teams für Jugendliche unter 25 Jahren im Jobcenter Berlin Reinickendorf (m/w/d)",
+  "company": "Bezirksamt Reinickendorf von Berlin",
+  "url": "https://www.xing.com/jobs/berlin-arbeitsvermittler-innen-innerhalb-teams-jugendliche-25-jobcenter-berlin-reinickendorf-159631498",
+  "location": "Berlin",
+  "description": "Vollzeit · salary 39000-52000 EUR (estimate)",
+  "posted": "2026-12-09T22:12:44Z",
+  "score": 45,
+  "why": "+ Берлин, госслужба/тариф, полная занятость; − мини-джоб",
+  "lang": "de",
+  "track": "planb",
+  "found_at": "2026-12-10T17:31:58+00:00",
+  "sent": false
+ },
+ {
+  "id": "2befb28a24eb",
+  "source": "XING",
+  "title": "Sachbearbeitung Leistungsgewährung nach SGB XII",
+  "company": "Bezirksamt Pankow von Berlin",
+  "url": "https://www.xing.com/jobs/berlin-sachbearbeitung-leistungsgewaehrung-sgb-xii-159360676",
+  "location": "Berlin",
+  "description": "Teilzeit · salary 40000-48000 EUR (estimate)",
+  "posted": "2026-11-25T22:01:15Z",
+  "score": 66,
+  "why": "+ Берлин, рядом с Лихтенбергом, госслужба/тариф; − частичная занятость",
+  "lang": "de",
+  "track": "planb",
+  "found_at": "2026-12-10T17:31:58+00:00",
+  "sent": false
+ },
+ {
+  "id": "2691a8c66661",
+  "source": "XING",
+  "title": "Sachbearbeitung Leistungsgewährung im Bereich SGB II (w/m/d)",
+  "company": "Bezirksamt Marzahn-Hellersdorf von Berlin",
+  "url": "https://www.xing.com/jobs/berlin-sachbearbeitung-leistungsgewaehrung-bereich-sgb-ii-155549489",
+  "location": "Berlin",
+  "description": "Vollzeit · salary 42000-53000 EUR (estimate)",
+  "posted": "2026-08-14T05:13:59Z",
+  "score": 78,
+  "why": "+ Берлин, рядом с Лихтенбергом, госслужба/тариф, полная занятость",
+  "lang": "de",
+  "track": "planb",
+  "found_at": "2026-12-10T17:31:58+00:00",
+  "sent": true
+ },
+ {
+  "id": "d22f54bcf342",
+  "source": "Arbeitsagentur",
+  "title": "Schutz und Sicherheitskraft / Pförtner m/w/d Bürgeramt",
+  "company": "PerZukunft Arbeitsvermittlung GmbH & Co. KG",
+  "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12016-10005944299-S",
+  "location": "Berlin",
+  "description": "Pförtner/in KEINE_ANGABE Vollzeit",
+  "posted": "",
+  "score": 64,
+  "why": "+ Берлин, полная занятость",
+  "lang": "de",
+  "track": "planb",
+  "found_at": "2026-12-10T17:31:52+00:00",
+  "sent": false
+ },
+ {
+  "id": "f24029e6c4a6",
+  "source": "Arbeitsagentur",
+  "title": "Kundenbetreuer (m/w/d) Telekommunikation-Bürgeramt-OHNE ERF.",
+  "company": "PerZukunft Arbeitsvermittlung GmbH & Co. KG",
+  "url": "https://www.arbeitsagentur.de/jobsuche/jobdetail/12016-10005950145-S",
+  "location": "Berlin",
+  "description": "Telefonist/in UNBEFRISTET Vollzeit",
+  "posted": "",
+  "score": 70,
+  "why": "+ Берлин, бессрочный, полная занятость",
+  "lang": "de",
+  "track": "planb",
+  "found_at": "2026-12-10T17:31:52+00:00",
+  "sent": false
+ },
+ {
   "id": "14dc388345d7",
   "source": "service.bund.de",
   "title": "Sachbearbeitung (w/m/d) für das Referat III 1 „Grundsatz- und Finanzangelegenheiten des Sports“",
@@ -1933,7 +2013,7 @@
   "lang": "de",
   "track": "planb",
   "found_at": "2026-12-10T17:23:33+00:00",
-  "sent": false
+  "sent": true
  },
  {
   "id": "d7ad60ecac76",
@@ -2557,7 +2637,7 @@
   "lang": "de",
   "track": "planb",
   "found_at": "2026-12-10T17:23:30+00:00",
-  "sent": false
+  "sent": true
  },
  {
   "id": "a4b034e18e53",
@@ -2621,7 +2701,7 @@
   "lang": "de",
   "track": "planb",
   "found_at": "2026-12-10T17:23:30+00:00",
-  "sent": false
+  "sent": true
  },
  {
   "id": "25d52d521c25",
