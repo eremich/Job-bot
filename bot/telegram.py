@@ -79,8 +79,25 @@ def _routes() -> dict:
         _ROUTES = json.loads(saved.read_text())
         return _ROUTES
     _ROUTES = {}
+    # 1) Best: topics right in the private chat with the bot (Bot API 9.4+, needs
+    #    "Threaded mode" switched on once in @BotFather → Bot Settings). No group, no extra steps.
     try:
-        updates = _call("getUpdates", allowed_updates=[])
+        me = _call("getMe")
+        if me.get("has_topics_enabled"):
+            pc = chat_id()
+            routes = {"chat": pc}
+            for track, name in TOPIC_NAMES.items():
+                routes[track] = _call("createForumTopic", chat_id=pc, name=name)["message_thread_id"]
+            saved.parent.mkdir(exist_ok=True)
+            saved.write_text(json.dumps(routes))
+            _ROUTES = routes
+            print(f"[telegram] split into private-chat topics: {routes}")
+            return _ROUTES
+    except Exception as exc:  # noqa: BLE001 — feature off or Telegram-side bug → try a group, then plain chat
+        print(f"::warning title=telegram-topics::private topics failed: {exc}")
+    # 2) A group with Topics where the bot is admin (found from the "bot was added" event — no message needed)
+    try:
+        updates = _call("getUpdates", allowed_updates=["message", "my_chat_member", "callback_query"])
     except Exception as exc:  # noqa: BLE001
         print(f"[telegram] getUpdates failed: {exc}")
         return _ROUTES
