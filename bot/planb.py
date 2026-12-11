@@ -22,7 +22,11 @@ BONUSES = [
     (r"jobcenter|bundesagentur|bezirksamt|senatsverwaltung|öffentlichen dienst|tvöd|tv-l|tv-ba|beamt", 6, "госслужба/тариф"),
     (r"unbefristet", 6, "бессрочный"),
     (r"vollzeit", 4, "полная занятость"),
-    (r"jura\b|rechtswissenschaft|juristisch|studium der rechts", 8, "ценят диплом юриста"),
+    (r"jura\b|rechtswissenschaft|juristisch|studium der rechts|rechtliche(n)? (kenntnisse|grundlagen)", 10, "ценят диплом юриста"),
+    # ZAB-recognised Master = German Hochschulabschluss → qualifies for "gehobener Dienst" (E 9b–E 11) and degree-only roles
+    (r"(abgeschlossene|abgeschlossenes)[^.]{0,30}(hochschul|studium|bachelor|master|diplom)|e ?9b|e ?10\b|e ?11\b|gehobene\w* (dienst|verwaltungsdienst)", 8, "нужен вуз — у тебя есть"),
+    (r"bank|kredit|forderung|inkasso|mahn|gericht|vollstreck", 6, "опыт банка/судов в тему"),
+    (r"kyc|aml|compliance|datenschutz|dsgvo|gdpr", 6, "право/комплаенс"),
     (r"russisch|ukrainisch", 8, "нужен рус/укр"),
     (r"englisch", 2, "английский"),
     (r"führerschein klasse b|führerschein b\b|fahrerlaubnis klasse b", 4, "права B"),

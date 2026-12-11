@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import html
+import json
 from pathlib import Path
 
 import requests
@@ -61,7 +62,67 @@ def chat_id() -> str:
     return _CHAT
 
 
-def send_text(text: str, chat: str | None = None, **extra):
+# ── Optional split: a Telegram group with Topics ─────────────────────────────
+# If the bot is an admin in a group with Topics turned on, it creates two topics
+# ("🎨 Дизайн", "🟧 План Б") and posts each track into its own topic.
+# Otherwise everything keeps going to the private chat, as before.
+TOPIC_NAMES = {"design": "🎨 Дизайн", "planb": "🟧 План Б"}
+_ROUTES: dict | None = None
+
+
+def _routes() -> dict:
+    global _ROUTES
+    if _ROUTES is not None:
+        return _ROUTES
+    saved = DATA / "topics.json"
+    if saved.exists():
+        _ROUTES = json.loads(saved.read_text())
+        return _ROUTES
+    _ROUTES = {}
+    try:
+        updates = _call("getUpdates", allowed_updates=[])
+    except Exception as exc:  # noqa: BLE001
+        print(f"[telegram] getUpdates failed: {exc}")
+        return _ROUTES
+    group = None
+    for upd in reversed(updates):
+        src = upd.get("message") or upd.get("my_chat_member") or {}
+        chat = src.get("chat") or {}
+        if chat.get("type") == "supergroup" and chat.get("is_forum"):
+            group = chat
+            break
+    if not group:
+        return _ROUTES
+    try:
+        routes = {"chat": str(group["id"])}
+        for track, name in TOPIC_NAMES.items():
+            topic = _call("createForumTopic", chat_id=group["id"], name=name)
+            routes[track] = topic["message_thread_id"]
+        saved.parent.mkdir(exist_ok=True)
+        saved.write_text(json.dumps(routes))
+        _ROUTES = routes
+        print(f"[telegram] split into topics in group {group.get('title')}: {routes}")
+        _call("sendMessage", chat_id=group["id"], message_thread_id=routes["design"],
+              text="🎨 Сюда будут приходить дизайн-вакансии.")
+        _call("sendMessage", chat_id=group["id"], message_thread_id=routes["planb"],
+              text="🟧 Сюда — «План Б»: Jobcenter, офис/право, склад, водитель.")
+    except Exception as exc:  # noqa: BLE001 — not admin / no topic rights → keep private chat
+        print(f"::warning title=telegram-topics::cannot create topics: {exc}")
+        _ROUTES = {}
+    return _ROUTES
+
+
+def _target(track: str) -> dict:
+    r = _routes()
+    if r.get("chat") and r.get(track):
+        return {"chat_id": r["chat"], "message_thread_id": r[track]}
+    return {"chat_id": chat_id()}
+
+
+def send_text(text: str, chat: str | None = None, track: str | None = None, **extra):
+    if track and not chat:
+        return _call("sendMessage", text=text, parse_mode="HTML", disable_web_page_preview=True,
+                     **_target(track), **extra)
     return _call(
         "sendMessage",
         chat_id=chat or chat_id(),
@@ -114,4 +175,4 @@ def send_job(job: Job, chat: str | None = None):
             ]
         ]
     }
-    return send_text(job_card(job), chat=chat, reply_markup=keyboard)
+    return send_text(job_card(job), chat=chat, track=None if chat else job.track, reply_markup=keyboard)

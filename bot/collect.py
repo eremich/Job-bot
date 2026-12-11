@@ -128,7 +128,7 @@ def main(argv=None):
         if not scheduled:
             if not good and not good_b:
                 header += "\n\nПодходящих новых вакансий нет — проверю в следующий раз."
-            tg.send_text(header)  # manual run: always report
+            tg.send_text(header, track="design")  # manual run: always report
         elif broken and berlin.hour == 7:
             tg.send_text("🛠 Утренняя проверка источников\n" + "\n".join(broken))
         for j in good + good_b:

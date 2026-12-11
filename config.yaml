@@ -104,8 +104,19 @@ plan_b:
     - Bürokaufmann Quereinsteiger
     - Verwaltung Quereinsteiger
     - Jurist
+    - Forderungsmanagement
+    - Inkasso Sachbearbeiter
+    - Mahnwesen
+    - Kreditsachbearbeiter
+    - KYC Analyst
+    - AML Analyst
+    - Compliance Analyst
+    - Datenschutz Sachbearbeiter
+    - Vertragsmanagement
+    - Legal Operations
+    - Rechtsabteilung Sachbearbeiter
   # Поиск на XING (только Берлин)
-  xing_queries: [Lagerhelfer, Arbeitsvermittler, Fahrer, Jobcenter, Bürgeramt]
+  xing_queries: [Lagerhelfer, Arbeitsvermittler, Fahrer, Jobcenter, Bürgeramt, Forderungsmanagement, KYC Analyst, Compliance Analyst, Datenschutz, Vertragsmanagement]
   # Только то, что ты выбрал. Общее «Sachbearbeiter» без контекста не ловим — там вода, IT, бухгалтерия и т.п.
   title_must_match:
     - '\blager'                     # Lagerhelfer, Lagermitarbeiter (но не «Anlagenmechaniker»)
@@ -124,7 +135,14 @@ plan_b:
     - 'sachbearbeit\w*\s+(recht|verwaltung|allgemein)'
     - 'bürokraft|bürohilfe|büroassistenz|bürosachbearb|empfang|poststelle'
     - 'verwaltungsmitarbeit|mitarbeit\w* (in der )?verwaltung'
-    - 'paralegal|legal assistant|juristische\w* (referent|mitarbeit|sachbearb)'
+    - 'paralegal|legal assistant|legal operations|juristische\w* (referent|mitarbeit|sachbearb)'
+    # под диплом юриста и опыт в банке (претензии, суды, взыскание)
+    - 'forderungsmanag|inkasso|mahnwesen|collection'
+    - 'kreditsachbearb|kreditsicher|kreditbearbeit|kreditprüf'
+    - '\\bkyc\\b|\\baml\\b|anti.money|geldwäsche|compliance (analyst|officer|specialist|sachbearb|manager)'
+    - 'datenschutz|data protection|privacy (analyst|specialist|officer)'
+    - 'vertragsmanag|contract (manager|management|specialist)'
+    - 'rechtsabteilung|legal (counsel assistant|specialist|analyst)'
   title_exclude:
     - 'ausbildung'
     - 'azubi'
