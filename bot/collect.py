@@ -34,6 +34,8 @@ def main(argv=None):
 
     cfg, facts = load_config(), load_facts()
     store = Store(cfg["storage"]["keep_days"])
+    if not args.dry_run:
+        tg.setup_topics()  # creates 🎨/🟧 topics once (if threaded mode is on), then reuses them
 
     if args.fixture:
         raw = [Job.from_dict(d) for d in json.load(open(args.fixture, encoding="utf-8"))]

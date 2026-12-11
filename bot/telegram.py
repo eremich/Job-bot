@@ -91,7 +91,11 @@ def _routes() -> dict:
             saved.parent.mkdir(exist_ok=True)
             saved.write_text(json.dumps(routes))
             _ROUTES = routes
-            print(f"[telegram] split into private-chat topics: {routes}")
+            print(f"::notice title=telegram-topics::created private-chat topics {routes}")
+            _call("sendMessage", chat_id=pc, message_thread_id=routes["design"],
+                  text="🎨 Сюда будут приходить дизайн-вакансии.")
+            _call("sendMessage", chat_id=pc, message_thread_id=routes["planb"],
+                  text="🟧 Сюда — «План Б»: Jobcenter, офис/право, склад, водитель.")
             return _ROUTES
     except Exception as exc:  # noqa: BLE001 — feature off or Telegram-side bug → try a group, then plain chat
         print(f"::warning title=telegram-topics::private topics failed: {exc}")
@@ -127,6 +131,13 @@ def _routes() -> dict:
         print(f"::warning title=telegram-topics::cannot create topics: {exc}")
         _ROUTES = {}
     return _ROUTES
+
+
+def setup_topics() -> None:
+    try:
+        _routes()
+    except Exception as exc:  # noqa: BLE001
+        print(f"::warning title=telegram-topics::{exc}")
 
 
 def _target(track: str) -> dict:
