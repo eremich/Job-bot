@@ -182,12 +182,45 @@ def score_badge(score: int | None) -> str:
     return "🟢" if score >= 85 else "🟡" if score >= 70 else "🟠"
 
 
+def _age(posted: str) -> str:
+    """'🔥 сегодня' / 'вчера' / '3 дн. назад' from the many date formats boards use; '' if unknown."""
+    from datetime import datetime, timezone
+    from email.utils import parsedate_to_datetime
+
+    if not posted:
+        return ""
+    dt = None
+    p = str(posted).strip()
+    try:
+        if p.isdigit():
+            n = int(p)
+            dt = datetime.fromtimestamp(n / 1000 if n > 10**11 else n, timezone.utc)
+        else:
+            try:
+                dt = datetime.fromisoformat(p.replace("Z", "+00:00"))
+            except ValueError:
+                dt = parsedate_to_datetime(p)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+    except Exception:  # noqa: BLE001
+        return ""
+    days = (datetime.now(timezone.utc) - dt).total_seconds() / 86400
+    if days < 0 or days > 120:
+        return ""
+    if days < 1:
+        return "🔥 сегодня"
+    if days < 2:
+        return "вчера"
+    return f"{int(days)} дн. назад"
+
+
 def job_card(job: Job) -> str:
     lines = [
         ("🟧 <b>План Б</b>\n" if job.track == "planb" else "")
         + f"{score_badge(job.score)} <b>{esc(job.title)}</b>",
         f"🏢 {esc(job.company) or '—'}",
-        f"📍 {esc(job.location) or '—'} · <i>{esc(job.source)}</i>",
+        f"📍 {esc(job.location) or '—'} · <i>{esc(job.source)}</i>"
+        + (f" · {_age(job.posted)}" if _age(job.posted) else ""),
     ]
     if job.score is not None:
         lines.append(f"⭐ <b>{job.score}/100</b> — {esc(job.why)}")

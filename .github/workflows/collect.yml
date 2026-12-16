@@ -5,7 +5,7 @@ on:
     # Backup only: GitHub's own scheduler often skips runs, so an external hourly
     # alarm also pushes data/tick.txt (see push trigger below).
     # Every hour 07:xx–22:xx Berlin (cron is UTC; Berlin = UTC+1 in winter, +2 in summer)
-    - cron: "11 5-21 * * *"
+    - cron: "*/30 5-21 * * *"   # attempts every 30 min; GitHub runs only part of them → ~5–8 real runs a day
   workflow_dispatch:      # "Run workflow" button, /run in Telegram, external alarm (cron-job.org)
     inputs:
       quiet:
